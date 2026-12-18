@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3階建ての家 グランテラス ｜ 3Dルームツアー見本</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 15 16 5l12 10v12H4z' fill='%231f4e52'/%3E%3Cpath d='M12 27v-7h8v7' fill='%23fff'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/index-Cb0FKozZ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CKnR8LgK.css">
+  <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="description" content="家具を置いた3階建ての家（延床199㎡）を、階段を上りながら3Dで歩いて見られる見本です。価格は参考の仮の値です。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="3階建ての家 グランテラス ｜ 3Dルームツアー見本" />
+  <meta property="og:description" content="家具を置いた3階建ての家（延床199㎡）を、階段を上りながら3Dで歩いて見られる見本です。価格は参考の仮の値です。" />
+  <meta property="og:url" content="https://kuwano-sketch.github.io/house-tour-sample/" />
+  <meta property="og:image" content="https://kuwano-sketch.github.io/house-tour-sample/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand" aria-label="SORANOIE HOME STUDIO">
+        <svg viewBox="0 0 40 40" class="brand-mark" aria-hidden="true"><path d="M5 19 20 7l15 12" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 17v14h22V17" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 31v-7h8v7M13 14h4v4h-4zM23 14h4v4h-4z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <div><div class="brand-name">SORANOIE</div><div class="brand-sub">HOME STUDIO</div></div>
+      </div>
+      <div class="project">
+        <button class="project-name" id="projectName" title="案件名を変更">3階建ての家 グランテラス <span aria-hidden="true">✎</span></button>
+        <div class="project-sub"><span>Bプラン</span><span id="planKind">カスタム仕様</span><span id="saveState" class="save-state">・未保存</span></div>
+      </div>
+      <button class="chip-btn" id="demoTour" title="全体をめぐるツアーを最初から再生します">ツアーを見る ▷</button>
+      <nav class="top-actions">
+        <button class="ghost" id="btnProjects"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg>案件一覧</button>
+        <button class="ghost" id="btnCompare"><svg viewBox="0 0 24 24"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg>プラン比較</button>
+        <button class="outline" id="btnSave"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg>案件を保存</button>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <aside class="library" aria-label="設備ライブラリ">
+        <h2>設備ライブラリ</h2>
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+          <input id="search" type="search" placeholder="商品名・型番で検索" aria-label="商品名・型番で検索" />
+          <button class="icon-btn" id="clearSearch" title="検索をやめる" aria-label="検索をやめる">×</button>
+        </div>
+        <div class="cats" id="cats" role="tablist"></div>
+        <div class="lib-head"><span id="libTitle">サッシ</span><span class="muted">工事込の差額</span></div>
+        <div class="lib-list" id="libList"></div>
+        <p class="lib-note">差額は税込で取付工賃・付帯工事費込みです。<br />商品を選ぶと単価と内訳を確認できます。</p>
+      </aside>
+
+      <section class="stage" id="stage">
+        <div class="viewer" id="viewer"></div>
+        <svg class="plan hidden" id="plan" role="img" aria-label="平面図"></svg>
+
+        <div class="view-tabs" role="tablist" aria-label="表示の切り替え">
+          <button data-mode="exterior"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/></svg>外観</button>
+          <button data-mode="interior" class="active"><svg viewBox="0 0 24 24"><path d="M4 18v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6M4 18h16M6 10V7h12v3"/></svg>室内</button>
+          <button data-mode="aerial"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5"/></svg>俯瞰</button>
+          <button data-mode="plan"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 12h7v8M11 4v5"/></svg>平面図</button>
+        </div>
+
+        <div class="display-menu">
+          <button class="pill" id="btnDisplay" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>表示 ▾</button>
+          <div class="menu hidden" id="displayMenu">
+            <div class="menu-title">時間帯</div>
+            <label><input type="radio" name="light" value="day" checked /> 昼</label>
+            <label><input type="radio" name="light" value="evening" /> 夕方</label>
+            <label><input type="radio" name="light" value="night" /> 夜</label>
+            <div class="menu-title">表示するもの</div>
+            <label><input type="checkbox" id="optFurniture" checked /> 家具</label>
+            <label><input type="checkbox" id="optDims" checked /> 寸法（平面図）</label>
+            <label><input type="checkbox" id="optRoute" checked /> ツアーの経路（平面図）</label>
+            <label><input type="checkbox" id="optMinimap" checked /> 小さな平面図（室内）</label>
+          </div>
+        </div>
+
+        <div class="tour-caption hidden" id="tourCaption"><span class="dot"></span><span id="tourCaptionText">ツアー中</span></div>
+        <div class="std-banner hidden" id="stdBanner">標準仕様を表示しています。もう一度「変更前後を比較」を押すと今の仕様に戻ります。</div>
+        <div class="walk-hint" id="walkHint">ドラッグで見回す ・ W A S D / 矢印キー・ホイールで歩く ・ 床をダブルクリックでその場所へ</div>
+
+        <svg class="minimap" id="minimap" aria-label="いまいる場所"></svg>
+
+        <div class="level-bar" id="levelBar" role="group" aria-label="階の切り替え">
+          <button data-level="2" aria-pressed="false" title="3階へ">3F</button>
+          <button data-level="1" aria-pressed="false" title="2階へ">2F</button>
+          <button data-level="0" aria-pressed="true" class="active" title="1階へ">1F</button>
+        </div>
+
+        <button class="pill sheet-btn" id="btnSheet" aria-controls="inspector"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>設備と金額</button>
+
+        <button class="soft compare-btn" id="btnBeforeAfter"><svg viewBox="0 0 24 24"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg>変更前後を比較</button>
+
+        <div class="tour-bar" id="tourBar">
+          <select id="tourSelect" aria-label="ツアーの経路"></select>
+          <button class="tb-btn" id="btnDoor" title="玄関ドアを開け閉めします"><svg viewBox="0 0 24 24"><path d="M6 3h10v18H6zM13 12h1"/></svg><span>開閉</span></button>
+          <button class="tb-btn primary" id="btnTour" title="ツアーを再生します（スペースキー）"><svg viewBox="0 0 24 24" id="tourIcon"><path d="M8 5v14l11-7z"/></svg><span id="tourLabel">ツアー</span></button>
+          <button class="tb-btn" id="btnTourStop" title="ツアーをやめる" disabled><svg viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/></svg></button>
+          <input type="range" id="tourSeek" min="0" max="1000" value="0" aria-label="ツアーの再生位置" disabled />
+          <span class="tour-time" id="tourTime">0:00 / 0:00</span>
+          <select id="tourSpeed" aria-label="再生の速さ"><option value="0.5">0.5倍</option><option value="1" selected>1倍</option><option value="1.5">1.5倍</option><option value="2">2倍</option></select>
+        </div>
+
+        <div class="tools">
+          <button class="icon-btn" id="btnUndo" title="元に戻す（Ctrl+Z）" aria-label="元に戻す"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+          <button class="icon-btn" id="btnRedo" title="やり直す（Ctrl+Y）" aria-label="やり直す"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+          <span class="sep"></span>
+          <button class="icon-btn" id="btnReset" title="視点を最初に戻す" aria-label="視点を最初に戻す"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+          <button class="icon-btn" id="btnShot" title="この画面を画像で保存" aria-label="この画面を画像で保存"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+          <button class="icon-btn" id="btnFull" title="全画面で表示" aria-label="全画面で表示"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+        </div>
+        <button class="icon-btn info-btn" id="btnHelp" title="使い方" aria-label="使い方"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+
+        <div class="model-label"><div class="ml-name">GRAND TERRACE 3F</div><div class="ml-sub">木造3階建て・延床 199㎡　架空モデル・仮型番</div></div>
+        <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+      </section>
+
+      <aside class="inspector" id="inspector" aria-label="配置した設備"></aside>
+    </main>
+    <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true"></div>
+
+    <footer class="totalbar">
+      <div class="tb-block">
+        <div class="tb-label">概算総額</div>
+        <div class="tb-note">仮価格・税込・運搬／設置別途</div>
+      </div>
+      <div class="tb-total" id="total">¥0</div>
+      <div class="tb-divider"></div>
+      <div class="tb-block"><div class="tb-label">標準との差額</div><div class="tb-diff" id="totalDiff">±¥0</div></div>
+      <div class="ref-note showcase-only">参考価格（仮）<br />正式なお見積りではありません</div>
+      <div class="tb-spacer"></div>
+      <button class="link-btn" id="btnBreakdown"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3"/></svg>見積明細</button>
+      <button class="cta" id="btnEstimate">見積書を作成 <span aria-hidden="true">→</span></button>
+    </footer>
+  </div>
+
+  <div class="welcome hidden" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <div class="welcome-kicker">3D ルームツアー 見本</div>
+      <h1 id="welcomeTitle">3階建ての家 グランテラス</h1>
+      <p>寝室・LDK・子ども部屋まで家具を置いた3階建ての家を、階段を上りながら3Dで歩いて見られます。</p>
+      <button class="cta welcome-main" data-w="tour">▷ ルームツアーを見る</button>
+      <button class="btn welcome-sub" data-w="free">自分で見て回る</button>
+      <p class="welcome-note">価格・メーカー名・型番はすべて参考の仮の値です。正式なお見積りではありません。</p>
+    </div>
+  </div>
+
+  <dialog id="modal" class="modal"><div class="modal-body" id="modalBody"></div></dialog>
+  <div id="printArea" class="print-area"></div>
+</body>
+</html>
